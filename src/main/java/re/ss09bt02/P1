@@ -1,0 +1,10 @@
+Phân tích logic
+  - Khi bạn dùng @CookieValue("guest_name") String guestName,
+    Spring coi cookie này bắt buộc phải có.
+
+  - Nếu cookie không tồn tại (khách mới lần đầu vào),
+    Spring ném ngay MissingRequestCookieException và trả về 400.
+
+  - Vì exception xảy ra trước khi hàm chạy,
+    đoạn if (guestName == null) bên trong không bao giờ được thực thi.
+    ---> check null là vô nghĩa.
